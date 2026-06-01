@@ -1,0 +1,222 @@
+---
+//@ts-nocheck
+import { Image } from "astro:assets";
+import PageLayout from "../Layouts/PageLayout.astro";
+import bibliotekHero from "../assets/bibliotek/bibliotekHero.png";
+import bibliotek1 from "../assets/bibliotek/bibliotek1.svg";
+import BigCard from "../components/BigCard.astro";
+import SmallCard from "../components/SmallCard.astro";
+import bibliotek2 from "../assets/bibliotek/bibliotek2-ny.svg";
+import bibliotek3 from "../assets/bibliotek/bibliotek3.svg";
+import bibliotek4 from "../assets/bibliotek/bibliotek4-ny.svg";
+import bibliotek5 from "../assets/bibliotek/bibliotek5-ny.svg";
+
+const kalenderResponse = await fetch("https://bjirvinbqadjnyjgfaze.supabase.co/rest/v1/kalender", {
+  headers: {
+    apikey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJqaXJ2aW5icWFkam55amdmYXplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwMDExMTIsImV4cCI6MjA5NDU3NzExMn0.7zVbvnasSjz7OidFqNKZ2ahvwutN0cPIuVfSlZBV6ks",
+  },
+});
+const kalenderData = await kalenderResponse.json();
+
+const braetspilEvent = kalenderData.find((item) => item.name === "Brætspilscafé");
+
+const booktokResponse = await fetch("https://bjirvinbqadjnyjgfaze.supabase.co/rest/v1/booktok", {
+  headers: {
+    apikey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJqaXJ2aW5icWFkam55amdmYXplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwMDExMTIsImV4cCI6MjA5NDU3NzExMn0.7zVbvnasSjz7OidFqNKZ2ahvwutN0cPIuVfSlZBV6ks",
+  },
+});
+const booktokData = await booktokResponse.json();
+---
+
+<PageLayout heading="Bibliotek" heroImg={bibliotekHero} heroImgTekst="Biblioteket i Brønden" navColor="light" ctaVariant="light" logoVariant="yellow" headerVariant="light" burgerVariant="yellow">
+  <article>
+    <section class="BigCard-1">
+      <BigCard
+        img={bibliotek1}
+        imgTekst="Biblioteket bøger"
+        titel="Nye bøger"
+        tekst="Se vores sprit nye udvalg af bøger! Læs om alt fra faglitteratur til fantasy og krimier."
+        tekst2="Du finder dem ved indgangen til biblioteket i Brønden, eller du kan reservere din favorit allerede nu på Brøndby Bibliotekerne."
+        ctaTekst="Nye udgivelser"
+        href="https://www.brondby-bibliotekerne.dk/inspiration/nye-boger-til-unge"
+        variant="button"
+      />
+    </section>
+    <section class="BigCard-2">
+      <BigCard
+        order="-1"
+        img={bibliotek2}
+        imgTekst="Biblioteket bog"
+        titel="Åbningstider"
+        tekst="Åbningstider og bemandingstider for biblioteket kan variere, men vi har som udgangspunkt følgende tider:"
+        åbningTitle="Åbent"
+        åbningText="Man-Torsdag: 8-20
+Fredag: 10-18
+Lørdag: 10-17"
+        bemandingTitle="Bemanding"
+        bemandingText="Man-Torsdag: 12-17
+Fredag: 12-16
+Lørdag: 10-14"
+        ctaTekst="Se tider"
+        href="https://www.brondby-bibliotekerne.dk/biblioteket-i-bronden"
+        variant="button"
+      />
+      <div class="OverlayCard">
+        <SmallCard tekst="Se vores udvalg af bøger, og reservér dem allerede nu på Brøndby Bibliotekerne." ctaTekst="Find bøger" variant="yellow" herf="https://www.brondby-bibliotekerne.dk/inspiration" />
+      </div>
+    </section>
+    <section class="BigCard-3">
+      <h2>Trender på Booktok</h2>
+      <div class="BooktokWrapper">
+        <Image src={bibliotek3} alt="Biblioteket booktok" />
+      </div>
+      <div class="BooktokBooks">
+        {
+          booktokData.map((book) => (
+            <a href={book.link}>
+              <img src={book.img} alt={book.imgText} />
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="BigCard-4">
+      <BigCard
+        img={bibliotek4}
+        imgTekst="brætspil"
+        titel="Brætspilscafé"
+        tekst="Hver mandag holder vi brætspilscafé i Brønden, hvor den står på spil, snak og hygge for alle pengene. Uanset om du er nybegynder eller brætspilsentusiast er du velkommen, for vi spiller på kryds og tværs og hjælper hinanden."
+        ctaTekst="Læs om eventet"
+        href={`/kalender/${braetspilEvent.slug}`}
+        variant="button"
+      />
+    </section>
+    <section class="BigCard-5">
+      <BigCard
+        order="-1"
+        img={bibliotek5}
+        imgTekst="studiefaciliteter"
+        titel="Studiefaciliteter "
+        tekst="Skal du printe din opgave, mødes med studiekammerater eller bare sidde i ro med din pc? Vi har wifi på biblioteket og mulighed for at printe og kopiere."
+        tekst2="I Kulturhuset Brønden er det muligt at sidde i biblioteksrummet og studere."
+      />
+      <div class="OverlayCard-2">
+        <SmallCard tekst="Se mere om print, scan og kopi på Brøndby Bibliotekerne." ctaTekst="Læs mere" href="https://www.brondby-bibliotekerne.dk/information/print-scan-og-kopi" ctaVariant="light" variant="darkblue" />
+      </div>
+    </section>
+  </article>
+</PageLayout>
+
+<style>
+  section :global(.big-card) {
+    margin: 0;
+  }
+
+  article :not(.BigCard-1, .BigCard-5) {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    max-width: 1200px;
+    margin: 0 auto;
+    row-gap: 1rem;
+  }
+  .BigCard-5,
+  .BigCard-2 {
+    position: relative;
+  }
+  .BigCard-1,
+  .BigCard-4 {
+    margin-top: 3rem;
+  }
+  .BigCard-5 {
+    margin-bottom: 2rem;
+  }
+
+  .OverlayCard-2 :global(p) {
+    max-width: 15ch;
+  }
+
+  .OverlayCard-2 {
+    position: absolute;
+    top: -10px;
+    right: 60px;
+    z-index: 10;
+  }
+  .OverlayCard {
+    position: absolute;
+    top: 280px;
+    right: 20px;
+    z-index: 10;
+  }
+  .OverlayCard :global(p) {
+    max-width: 15ch;
+  }
+  .BigCard-2 :global(.opening-hours) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .BigCard-3 {
+    margin-top: 2rem;
+  }
+  @media (min-width: 900px) {
+    .OverlayCard {
+      top: 350px;
+      right: -20px;
+    }
+    .OverlayCard-2 {
+      top: 280px;
+      right: 110px;
+    }
+  }
+  /* booktok */
+
+  .BooktokWrapper {
+    position: relative;
+    width: 100%;
+  }
+
+  .BooktokWrapper :global(img) {
+    width: 90%;
+    height: auto;
+    display: block;
+  }
+
+  .BooktokBooks img {
+    width: 50px;
+    height: auto;
+    box-shadow: 0px 6px 6px rgb(255, 252, 218);
+  }
+  .BooktokBooks {
+    position: absolute;
+    top: 1530px;
+    left: 48px;
+    display: flex;
+    gap: 1rem;
+    z-index: 10;
+    grid: 1fr / repeat(auto-fit, minmax(40px, 1fr));
+  }
+
+  .BooktokBooks img:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 5px rgb(255, 252, 218));
+  }
+
+  @media (min-width: 900px) {
+    .BooktokBooks img {
+      width: 150px;
+    }
+    .BooktokBooks {
+      top: 2030px;
+      left: 280px;
+      grid: 1fr / repeat(auto-fit, minmax(150px, 1fr));
+    }
+    .BooktokWrapper {
+      position: relative;
+      width: 100%;
+    }
+    .BigCard-5 {
+      margin-left: 6rem;
+    }
+  }
+</style>

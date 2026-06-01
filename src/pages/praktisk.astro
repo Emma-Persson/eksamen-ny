@@ -1,0 +1,232 @@
+---
+import PageLayout from "../Layouts/PageLayout.astro";
+import { Image } from "astro:assets";
+import parkering from "../assets/parkering.svg";
+import SmallCard from "../components/SmallCard.astro";
+import praktisk1 from "../assets/praktisk1.svg";
+import praktisk2 from "../assets/praktisk2.svg";
+import Logo from "../components/Logo.astro";
+
+//@ts-nocheck
+---
+
+<PageLayout heading="Praktisk">
+  <div class="page-content">
+    <section class="husregler">
+      <h2>Husregler</h2>
+      <p>Brøndby Kulturhuse og Biblioteker er for alle. Følg vores husregler og hjælp os med at gøre Kulturhuset Brønden til et rart steder at være. Følg altid personalets anvisninger.</p>
+      <p>Ved overtrædelse af husreglerne kan personalet bortvise brugere, udstede karantæne eller tilkalde politiet. For børn og unge under 18 år gælder, at hvis ikke husreglerne respekteres, vil forældre og SSP/Ungeenheden blive kontaktet.</p>
+      <p>Brønden er videoovervåget, og optagelserne samt persondata i øvrigt behandles i henhold til gældende lovgivning.</p>
+      <p>Husreglerne er vedtaget af Kommunalbestyrelsen i december 2025.</p>
+    </section>
+    <section class="husregler-list">
+      <div>
+        <Image src={praktisk1} alt="figur" />
+      </div>
+      <div>
+        <h4>Generelle husregler</h4>
+        <ul>
+          <li>Hold den gode tone og tag hensyn til andre.</li>
+          <li>Pas godt på huset og vores møbler. Hærværk bliver anmeldt og erstatningskrav gjort gældende.</li>
+          <li>Ryd op efter dig selv og benyt de opstillede affaldsspande.</li>
+          <li>Børnebiblioteket er for børn og deres voksne.</li>
+          <li>Studiepladser og stillezoner er til studier og fordybelse.</li>
+          <li>Vis hensyn og brug høretelefoner, når du har telefonsamtaler eller lytter til musik.</li>
+          <li>Rygning af (E-)cigaretter samt indtagelse af euforiserende stoffer og medbragt alkohol er ikke tilladt. Alkohol købt i caféen eller i baren i forbindelse med et arrangement er tilladt.</li>
+          <li>Computere og internet må ikke benyttes til download og visning af anstødeligt og krænkende indhold.</li>
+          <li>(El-)løbehjul må ikke benyttes.</li>
+          <li>Unødig aktivering af alarm og nødstop kan medføre krav om erstatning.</li>
+          <li>Kæledyr må ikke medbringes.</li>
+        </ul>
+        <h4>Selvbetjent åbningstid</h4>
+        <ul>
+          <li>Du skal være fyldt 15 år for at benytte det selvbetjente bibliotek.</li>
+          <li>Du skal være registreret som bruger for at benytte biblioteket i den selvbetjente tid.</li>
+          <li>Du må ikke lukke andre ind på dit kort. Du kan få karantæne og dermed udelukkes fra brug af biblioteket i den selvbetjente tid.</li>
+        </ul>
+      </div>
+    </section>
+    <section class="lukkedage">
+      <div>
+        <Image src={praktisk2} alt="figur" />
+      </div>
+      <div>
+        <h2>Lukkedage og ændrede betjeningstider</h2>
+        <h4>Lukkedage</h4>
+        <ul>
+          <li>Påske: Skærtorsdag, langfredag, påskelørdag og 2. påskedag</li>
+          <li>1. maj</li>
+          <li>Kristi Himmelfartsdag</li>
+          <li>Grundlovsdag</li>
+          <li>2. pinsedag</li>
+          <li>Juleaftensdag samt 1. og 2. juledag</li>
+          <li>Nytårsaftensdag og nytårsdag</li>
+        </ul>
+        <h4>Ændrede åbnings- og bemandingstider</h4>
+        <p>Mellem jul og nytår: Ubemandet åbningstid kl. 10-17. Bemandet  åbningstid kl. 10-14.</p>
+      </div>
+    </section>
+    <section class="parkering grid_1-1">
+      <h2>Adgangsforhold og parkering</h2>
+      <div class="parkering-content">
+        <p>Bibliotek i Kulturhuset Brønden kan tilgås via kørestol, og der er handicaptoiletter i begge huse. Kulturhuset Brønden er fordelt på tre etager, og der er elevator.</p>
+        <h4>Kørestolspladser til arrangementer</h4>
+        <p>Vi tager særligt hensyn til gæster med funktionsnedsættelse. Er du kørestolsbruger, kan du sende en mail til bronden@brondby.dk inden arrangementet. Så reserverer vi en kørestolsplads til dig.</p>
+        <h4>Ledsagerbilletter</h4>
+        <p>Har du ledsagerkort, kan du tage en ledsager med gratis. Kontakt os på bronden@brondby.dk, hvis du har ledsagerkort og ønsker en gratis ledsagerbillet.</p>
+      </div>
+      <div class="parkering-img">
+        <Image src={parkering} alt="Parkering" />
+        <SmallCard variant="yellow-nobutton" tekst="Der er gratis udendørs parkeringsmuligheder (vær opmærksom på tidsbegrænsning).Der er gratis handicapparkering tæt ved indgangen (handicapparkeringskort påkrævet)" />
+      </div>
+    </section>
+  </div>
+</PageLayout>
+
+<style>
+  .page-content {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    max-width: 1200px;
+    margin: 0 auto;
+    row-gap: 1rem;
+  }
+  p {
+    margin-bottom: 2ch;
+  }
+
+  li {
+    font-family: var(--font-family-montserrat);
+    font-size: var(--p-size);
+    color: var(--text-color-dark);
+    font-weight: var(--font-weight-light);
+    margin-bottom: 0.3ch;
+  }
+
+  h4 {
+    margin-bottom: 0.5ch;
+    margin-top: 1.5ch;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+  /* husregler sektion */
+
+  .husregler p {
+    max-width: 60ch;
+  }
+  .husregler {
+    display: grid;
+    justify-self: center;
+    padding: 0 2rem;
+  }
+  .husregler-list {
+    display: grid;
+    margin: 0;
+  }
+
+  .husregler-list ul {
+    padding-left: 1.5rem;
+    padding: 2rem;
+  }
+
+  .husregler-list div:last-child {
+    background-color: var(--card-color-blue);
+    margin: 2rem;
+    padding: 3rem;
+    grid-area: 1/1;
+  }
+
+  .husregler-list li,
+  .husregler-list h4 {
+    color: var(--text-color-light);
+  }
+
+  .husregler-list div:first-child {
+    grid-area: 1/1;
+    position: relative;
+    z-index: -10;
+    top: 300px;
+  }
+
+  /* lukkedage sektion */
+  .lukkedage ul {
+    list-style-type: none;
+  }
+
+  .lukkedage {
+    display: grid;
+    grid-area: 1/1;
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+  }
+
+  .lukkedage div:last-child {
+    grid-area: 1/1;
+    background-color: var(--card-color-yellow);
+    margin: 0;
+    padding: 3rem 4rem;
+  }
+
+  .lukkedage div:first-child {
+    grid-area: 1/1;
+    position: relative;
+    z-index: -1;
+    top: -50px;
+    align-self: start;
+    max-width: 80%;
+    left: 30px;
+  }
+
+  /* parkering - sektion  */
+  .parkering-content {
+    max-width: 30ch;
+    padding: 0 2rem;
+  }
+  .parkering h2 {
+    padding: 0.2rem 2rem;
+  }
+
+  .parkering-img {
+    display: block;
+  }
+
+  .parkering-img :global(section) {
+    top: -60px;
+    right: -20px;
+    z-index: 10;
+    max-width: 20ch;
+  }
+
+  @media (min-width: 800px) {
+    .grid_1-1 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin: 4rem;
+    }
+    .grid_1-1 h2 {
+      grid-column: span 2;
+      justify-self: center;
+    }
+    .husregler {
+      padding: 0rem;
+    }
+    .parkering-content {
+      max-width: 60ch;
+      padding: 0 0rem;
+    }
+    .parkering h2 {
+      padding: 0rem 0rem;
+    }
+    .parkering-img :global(section) {
+      top: -100px;
+      right: -140px;
+      max-width: 45ch;
+    }
+  }
+</style>

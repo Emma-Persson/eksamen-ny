@@ -1,0 +1,202 @@
+---
+//@ts-nocheck
+import CtaDefault from "../components/CtaDefault.astro";
+const { class: className, variant = "dark", ctaVariant, burgerVariant } = Astro.props;
+---
+
+<nav class={`nav nav--${variant} nav--${burgerVariant} ${className}`}>
+  <ul class="menu">
+    <li><a href="/rav">RAV</a></li>
+    <li><a href="/boennen">B&B</a></li>
+    <li><a href="/bibliotek">Bibliotek</a></li>
+    <li><a href="/praktisk">Praktisk</a></li>
+    <li><a href="/om">Om os</a></li>
+    <li class="cta-desktop"><CtaDefault href="/kalender" tekst="Kalender" variant={ctaVariant} /></li>
+    <li class="cta-burger"><a href="/kalender">Kalender</a></li>
+  </ul>
+  <button class="burger">
+    <span class="line"></span>
+    <span class="line"></span>
+    <span class="line"></span>
+  </button>
+</nav>
+
+<style>
+  a {
+    font-family: var(--font-family-beatrice);
+  }
+
+  li {
+    list-style-type: none;
+  }
+
+  .burger {
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+  }
+
+  .burger .line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin-bottom: 5px;
+    transition: 0.2s linear;
+  }
+  .burger,
+  .cta-burger {
+    display: none;
+  }
+
+  .nav--dark .burger .line {
+    background-color: var(--text-color-dark);
+  }
+
+  .nav--dark a {
+    color: var(--text-color-dark);
+
+    &:hover {
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.194);
+    }
+  }
+
+  .nav--light .burger .line {
+    background-color: var(--text-color-light);
+  }
+
+  .nav--light a {
+    color: var(--text-color-light);
+
+    &:hover {
+      text-shadow: 0 6px 6px rgba(0, 0, 0, 0.38);
+    }
+  }
+
+  /* desktop */
+  @media screen and (width > 800px) {
+    ul {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    li {
+      position: relative;
+    }
+
+    li::after {
+      content: "";
+      position: absolute;
+      right: -0.5rem;
+      height: 100%;
+      width: 1.5px;
+    }
+
+    .nav--dark li::after {
+      background-color: var(--text-color-dark);
+    }
+
+    .nav--light li::after {
+      background-color: var(--text-color-light);
+    }
+
+    li:nth-child(5)::after,
+    li:nth-child(6)::after {
+      display: none;
+    }
+  }
+
+  /* mobil */
+  @media screen and (width < 800px) {
+    .menu {
+      display: none;
+    }
+    .burger {
+      display: block;
+      background-color: transparent;
+      border: 0;
+    }
+    .burger.active .line:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+      transition: 0.2s linear;
+    }
+
+    .burger.active .line:nth-child(2) {
+      opacity: 0;
+      transition: 0.15s linear;
+    }
+
+    .burger.active .line:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+      transition: 0.2s linear;
+    }
+
+    nav.active .menu {
+      display: block;
+      position: absolute;
+      top: 120px;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    nav.active .menu li {
+      margin: 10px 20px;
+      background-color: var(--cta-color-dark);
+      border-radius: var(--border-radius);
+      padding: 1rem;
+      box-shadow: var(--shadow-medium);
+    }
+
+    nav.active .menu a {
+      font-size: 24px;
+      color: var(--text-color-light);
+    }
+
+    nav.active .menu .cta-burger {
+      display: block;
+    }
+
+    nav.active .menu .cta-burger a {
+      color: var(--text-color-dark);
+    }
+
+    nav.active .menu .cta-desktop {
+      display: none;
+    }
+
+    nav.active.nav--red .menu li {
+      background-color: var(--red);
+    }
+
+    nav.active.nav--green .menu li {
+      background-color: var(--green);
+    }
+
+    nav.active.nav--yellow .menu li {
+      background-color: var(--yellow);
+    }
+
+    nav.active.nav--yellow .menu li a {
+      color: var(--text-color-dark);
+    }
+
+    nav.active .menu li:last-child {
+      background-color: var(--cta-color-light);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const burger = document.querySelector(".burger");
+    const nav = document.querySelector("nav");
+
+    if (burger && nav) {
+      burger.addEventListener("click", () => {
+        burger.classList.toggle("active");
+        nav.classList.toggle("active");
+      });
+    }
+  });
+</script>
