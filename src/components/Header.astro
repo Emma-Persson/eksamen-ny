@@ -41,6 +41,11 @@ const { class: className, variant, img, imgTekst, videoWebm, video, navColor, ct
     font-family: var(--font-family-beatrice);
     font-size: 24px;
   }
+  @media (max-width: 800px) {
+    p {
+      display: none;
+    }
+  }
 
   .nav {
     display: flex;
@@ -91,10 +96,6 @@ const { class: className, variant, img, imgTekst, videoWebm, video, navColor, ct
 
   @media (width<800px) {
     .hero-video {
-    }
-
-    p {
-      font-size: 18px;
     }
   }
 </style>

@@ -166,12 +166,8 @@ import SmallCard from "../components/SmallCard.astro";
 
 <style>
   .page-content {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    max-width: 1200px;
-    margin: 0 auto;
-    row-gap: 1rem;
-    margin-bottom: 2rem;
+    padding: 0 1rem;
+    padding-bottom: 2rem;
   }
   section {
     margin: 0 2rem;
@@ -272,10 +268,14 @@ import SmallCard from "../components/SmallCard.astro";
       grid-column: -1/-2;
       grid-row: 1/3;
     }
-    /* .historie :global(.small-card) {
-      top: -110px;
-      right: -550px;
-      max-width: 30vw;
-    } */
+
+    .page-content {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      max-width: 1200px;
+      margin: 0 auto;
+      row-gap: 1rem;
+      margin-bottom: 2rem;
+    }
   }
 </style>

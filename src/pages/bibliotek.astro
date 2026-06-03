@@ -112,13 +112,8 @@ Lørdag: 10-14"
   section :global(.big-card) {
     margin: 0;
   }
-
-  article :not(.BigCard-1, .BigCard-5) {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    max-width: 1200px;
-    margin: 0 auto;
-    row-gap: 1rem;
+  article {
+    padding: 0 2rem;
   }
   .BigCard-5,
   .BigCard-2 {
@@ -217,6 +212,13 @@ Lørdag: 10-14"
     }
     .BigCard-5 {
       margin-left: 6rem;
+    }
+    article :not(.BigCard-1, .BigCard-5) {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      max-width: 1200px;
+      margin: 0 auto;
+      row-gap: 1rem;
     }
   }
 </style>
