@@ -85,11 +85,7 @@ import Logo from "../components/Logo.astro";
 
 <style>
   .page-content {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    max-width: 1200px;
-    margin: 0 auto;
-    row-gap: 1rem;
+    padding: 0 1rem;
   }
   p {
     margin-bottom: 2ch;
@@ -136,8 +132,8 @@ import Logo from "../components/Logo.astro";
 
   .husregler-list div:last-child {
     background-color: var(--card-color-blue);
-    margin: 2rem;
-    padding: 3rem;
+    margin: 1rem;
+    padding: 1rem;
     grid-area: 1/1;
   }
 
@@ -227,6 +223,19 @@ import Logo from "../components/Logo.astro";
       top: -100px;
       right: -140px;
       max-width: 45ch;
+    }
+    .page-content {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      max-width: 1200px;
+      margin: 0 auto;
+      row-gap: 1rem;
+    }
+    .husregler-list div:last-child {
+      background-color: var(--card-color-blue);
+      margin: 2rem;
+      padding: 3rem;
+      grid-area: 1/1;
     }
   }
 </style>

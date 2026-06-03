@@ -84,24 +84,12 @@ const { post } = Astro.props;
     justify-content: center;
     margin: 0 auto;
   }
-  .grid_1-1 {
-    background-color: var(--lys-laks);
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2rem;
-    margin: 4rem;
-  }
+
   .single-view {
     background-color: rgb(246, 246, 147);
     padding: 4rem;
   }
-  h2 {
-    grid-column: span 2;
-    justify-self: center;
-  }
-  .description {
-    grid-column: span 2;
-  }
+
   .event-info p {
     padding-bottom: 2rem;
   }
@@ -109,5 +97,21 @@ const { post } = Astro.props;
     display: inline-block;
     margin-top: 2rem;
     justify-self: end;
+  }
+  @media (min-width: 800px) {
+    .grid_1-1 {
+      background-color: var(--lys-laks);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin: 4rem;
+    }
+    h2 {
+      grid-column: span 2;
+      justify-self: center;
+    }
+    .description {
+      grid-column: span 2;
+    }
   }
 </style>

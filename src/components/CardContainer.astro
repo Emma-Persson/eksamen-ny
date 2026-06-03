@@ -158,14 +158,7 @@ const { kalender } = Astro.props;
     align-items: center;
     margin: 0 1rem;
   }
-  article {
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    row-gap: 1rem;
-  }
+
   article h2 {
     margin: 0 1rem;
   }
@@ -295,6 +288,14 @@ const { kalender } = Astro.props;
     }
     article h2 {
       margin: 0rem;
+    }
+    article {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      row-gap: 1rem;
     }
   }
 </style>
