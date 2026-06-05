@@ -21,13 +21,25 @@ const { kalender } = Astro.props;
   }
 
   /* mobile */
-  @media (width<800px) {
+  @media (max-width: 700px) {
     .grid_1-1-1 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
       justify-content: center;
       justify-self: center;
       gap: 1rem;
+    }
+  }
+  /* tablet */
+  @media (min-width: 700px) and (max-width: 899px) {
+    .grid_1-1-1 {
+      display: grid;
+      gap: 1rem;
+      justify-content: center;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+    .grid_1-1-1 :global(.card) {
+      max-width: 250px;
     }
   }
 </style>

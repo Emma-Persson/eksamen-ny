@@ -73,17 +73,23 @@ const { class: className, variant = "dark", ctaVariant, burgerVariant } = Astro.
   }
 
   /* desktop */
-  @media screen and (width > 800px) {
+  @media (min-width: 900px) {
     ul {
       display: flex;
       gap: 1rem;
       align-items: center;
     }
+    .cta-desktop {
+      display: flex;
+      align-items: center;
+    }
 
+    .btn {
+      line-height: 1;
+    }
     li {
       position: relative;
     }
-
     li::after {
       content: "";
       position: absolute;
@@ -107,7 +113,7 @@ const { class: className, variant = "dark", ctaVariant, burgerVariant } = Astro.
   }
 
   /* mobil */
-  @media screen and (width < 800px) {
+  @media (max-width: 900px) {
     .menu {
       display: none;
     }
