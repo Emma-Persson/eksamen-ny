@@ -180,7 +180,7 @@ import Logo from "../components/Logo.astro";
 
   /* parkering - sektion  */
   .parkering-content {
-    max-width: 30ch;
+    max-width: 40ch;
     padding: 0 2rem;
   }
   .parkering h2 {
@@ -197,8 +197,8 @@ import Logo from "../components/Logo.astro";
     z-index: 10;
     max-width: 20ch;
   }
-
-  @media (min-width: 800px) {
+  /* desktop */
+  @media (min-width: 900px) {
     .grid_1-1 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -236,6 +236,31 @@ import Logo from "../components/Logo.astro";
       margin: 2rem;
       padding: 3rem;
       grid-area: 1/1;
+    }
+    .husregler p {
+      max-width: 80ch;
+    }
+  }
+  /* tablet */
+  @media (min-width: 700px) and (max-width: 899px) {
+    .parkering {
+      align-items: center;
+      justify-items: center;
+    }
+    .parkering-content {
+      max-width: 80ch;
+      padding: 0.5rem 0rem;
+    }
+    .parkering-img :global(section) {
+      top: -100px;
+      right: -350px;
+      max-width: 35ch;
+    }
+    .husregler p {
+      max-width: 80ch;
+    }
+    .husregler {
+      justify-items: center;
     }
   }
 </style>
