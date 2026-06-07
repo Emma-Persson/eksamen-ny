@@ -10,6 +10,7 @@ const { img, imgTekst, tekst, tekst2, titel, bemandingText, åbningText, åbning
   <div class={`content ${contentBg}`}>
     <h2>{titel}</h2>
     <p>{tekst}</p>
+
     {
       åbningTitle ? (
         <div class="opening-hours">
@@ -40,7 +41,7 @@ const { img, imgTekst, tekst, tekst2, titel, bemandingText, åbningText, åbning
     display: flex;
     justify-content: center;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 1rem;
     margin: 1rem 0rem;
   }
@@ -74,22 +75,35 @@ const { img, imgTekst, tekst, tekst2, titel, bemandingText, åbningText, åbning
   .opening-hours p {
     white-space: pre-line;
   }
-
-  @media (min-width: 800px) {
+  .content p {
+    margin: 0;
+  }
+  /* desktop */
+  @media (min-width: 900px) {
     .opening-hours {
       grid-template-columns: 1fr 1fr;
     }
-  }
-
-  @media (min-width: 800px) {
     .big-card {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 2rem;
-      margin-bottom: 1rem;
     }
     .content {
       order: var(--order);
+    }
+    .content {
+      align-items: flex-start;
+    }
+  }
+  /* tablet */
+  @media (min-width: 750px) and (max-width: 899px) {
+    .big-card {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    .content {
+      align-items: flex-start;
+      margin: 3rem 0rem;
     }
   }
 </style>

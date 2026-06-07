@@ -8,6 +8,10 @@ const { tekst, href, class: className, variant = "darkblue", target = "_self" } 
 
 <style>
   .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+
     border: 1px solid;
     border-radius: var(--border-radius);
     padding: 0.3rem 0.5rem;
@@ -17,7 +21,8 @@ const { tekst, href, class: className, variant = "darkblue", target = "_self" } 
 
     &::after {
       content: "\27F6";
-      font-size: var(--h3-size);
+      font-size: 1em;
+      line-height: 1;
     }
   }
 

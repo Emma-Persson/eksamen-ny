@@ -109,9 +109,6 @@ import boennenHero from "../assets/boennen/boennenHero.svg";
     .section-4 {
       padding-top: 3rem;
     }
-    .section-6 {
-      margin-bottom: 4rem;
-    }
 
     /* layout af ugens menu */
     .menu {
@@ -121,7 +118,11 @@ import boennenHero from "../assets/boennen/boennenHero.svg";
 
     .menu-content {
       background-color: var(--card-color-pink);
-      padding: 3rem;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      width: 100%;
+      max-width: 700px;
+      display: grid;
+      gap: 0.5rem;
       grid-area: 1/1;
     }
 
@@ -175,7 +176,7 @@ import boennenHero from "../assets/boennen/boennenHero.svg";
         object-fit: cover;
         width: 100%;
         height: 100%;
-        margin-top: 6rem;
+        margin-top: 2rem;
       }
       .menu {
         display: flex;
@@ -200,14 +201,43 @@ import boennenHero from "../assets/boennen/boennenHero.svg";
         right: -200px;
         max-width: 35ch;
       }
-      .menu-content {
-        margin-left: 4rem;
-      }
     }
 
     @media (max-width: 800px) {
       .menu {
         gap: 12rem;
+      }
+    }
+    /* tablet */
+    @media (min-width: 700px) and (max-width: 899px) {
+      .menu-img :global(section) {
+        top: -70px;
+        right: -140px;
+        max-width: 20ch;
+      }
+      .section-1 :global(.big-card),
+      .section-4 :global(.big-card),
+      .section-5 :global(.big-card),
+      .section-6 :global(.big-card) {
+        justify-items: center;
+        padding: 1rem 1rem;
+      }
+      .section-1 :global(.content),
+      .section-4 :global(.content),
+      .section-5 :global(.content),
+      .section-6 :global(.content) {
+        align-items: flex-start;
+      }
+
+      .section-1 :global(.content h2),
+      .section-4 :global(.content h2),
+      .section-5 :global(.content h2),
+      .section-6 :global(.content h2),
+      .section-1 :global(.cta),
+      .section-4 :global(.cta),
+      .section-5 :global(.cta),
+      .section-6 :global(.cta) {
+        align-self: center;
       }
     }
   </style>
