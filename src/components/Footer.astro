@@ -39,11 +39,6 @@ const { footerLogo = "yellow" } = Astro.props;
       <a href="/bibliotek">Bibliotek</a>
       <a href="/kalender">Arrangementer</a>
     </div>
-    <div class="links-2">
-      <h4>Relevante links</h4>
-      <a href="/om">Om os</a>
-      <a href="/praktisk">Praktisk</a>
-    </div>
   </section>
   <section class="logo-container">
     <Logo variant={footerLogo} />
@@ -114,7 +109,8 @@ const { footerLogo = "yellow" } = Astro.props;
   /* desktop */
   @media screen and (width > 650px) {
     section:first-child {
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
+      justify-items: center;
     }
   }
 </style>
