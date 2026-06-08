@@ -92,13 +92,10 @@ html.dark .nav .cta {
   --cta-color-light: rgb(255, 253, 250);
   --text-color-dark: rgb(22, 85, 90);
 }
-html.dark .yellow p,
-html.dark .yellow h2,
-html.dark .yellow .cta {
-  --text-color-dark: rgb(0, 36, 55);
+html.dark .nav {
   --cta-color-dark: rgb(22, 85, 90);
-  --text-color-light: rgb(255, 253, 250);
 }
+
 /* dark mode rav */
 html.dark.theme-rav {
   --bg-color: #3e3c3d;
@@ -132,10 +129,11 @@ html.dark.theme-boennen {
   --cta-color-light: #2b211d;
   --toggle-light: var(--brown);
   --card-color-pink: rgb(180, 60, 80);
+  --toggle-border: 1px solid rgb(255, 253, 250);
 }
 html.theme-boennen {
   --toggle-dark: var(--red);
-  --toggle-border: 1px solid #2b211d;
+  --toggle-border: 1px solid rgb(255, 253, 250);
 }
 html.dark.theme-boennen .nav p {
   color: rgb(255, 253, 250);
@@ -155,8 +153,10 @@ html.dark.theme-praktisk {
   --text-color-dark: rgb(255, 253, 250);
   --footer-color: rgb(166, 205, 244);
   --toggle-light: var(--lightblue);
-  --cta-color-light: rgb(255, 253, 250);
+  --cta-color-light: var(--darkblue);
+  --cta-coloe-dark: rgb(255, 253, 250);
   --card-color-yellow: rgb(255, 252, 218);
+  --toggle-border: 1px solid rgb(255, 253, 250);
 }
 html.theme-praktisk {
   --toggle-dark: rgb(22, 85, 90);
@@ -174,8 +174,12 @@ html.dark.theme-praktisk .nav p,
 html.dark.theme-praktisk .nav li,
 html.dark.theme-praktisk .nav .cta {
   --text-color-light: var(--darkblue);
-  --cta-color-light: rgb(255, 253, 250);
+  --cta-color-light: var(--darkblue);
+  --cta-color-dark: rgb(255, 253, 250);
   --text-color-dark: rgb(255, 253, 250);
+}
+html.dark .nav {
+  --cta-color-dark: rgb(22, 85, 90);
 }
 /* dark mode om */
 html.theme-om {
@@ -209,4 +213,30 @@ html.dark.theme-om .info-link p {
 
 html.dark.theme-om .personale-card p {
   --text-color-dark: var(--darkblue);
+}
+
+/* dark mode kaldender + slug */
+html.dark.theme-kalender {
+  --bg-color: var(--darkblue);
+  --text-color-light: rgb(0, 36, 55);
+  --text-color-dark: rgb(255, 253, 250);
+  --footer-color: var(--lightblue);
+  --card-color-grey: var(--green);
+  --cta-color-light: var(--darkblue);
+  --toggle-border: 1px solid rgb(255, 253, 250);
+  --pink: var(--red);
+  --yellow: rgb(0, 36, 55);
+}
+html.theme-kalender {
+  --toggle-border: 1px solid rgb(0, 36, 55);
+}
+html.dark.theme-kalender .nav p,
+html.dark.theme-kalender .nav li,
+html.dark.theme-kalender .nav .cta {
+  --text-color-light: rgb(0, 36, 55);
+  --cta-color-light: rgb(255, 253, 250);
+  --text-color-dark: rgb(255, 253, 250);
+}
+html.dark.theme-kalender .logo--darkblue {
+  fill: var(--lightblue);
 }

@@ -9,25 +9,43 @@ import SmallCard from "../components/SmallCard.astro";
 import Logo from "../components/Logo.astro";
 import videobroendenWebm from "../assets/videobroenden.webm";
 
-const response = await fetch(`https://bjirvinbqadjnyjgfaze.supabase.co/rest/v1/kalender?limit=3`, {
-  headers: {
-    apikey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJqaXJ2aW5icWFkam55amdmYXplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwMDExMTIsImV4cCI6MjA5NDU3NzExMn0.7zVbvnasSjz7OidFqNKZ2ahvwutN0cPIuVfSlZBV6ks",
-  },
-});
-const data = await response.json();
+const url = "https://bjirvinbqadjnyjgfaze.supabase.co/rest/v1/kalender";
+const headers = {
+  apikey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJqaXJ2aW5icWFkam55amdmYXplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkwMDExMTIsImV4cCI6MjA5NDU3NzExMn0.7zVbvnasSjz7OidFqNKZ2ahvwutN0cPIuVfSlZBV6ks",
+};
+// henter data fra supa-base - og sortere på date - gemmes i response
+const response = await fetch(`${url}?order=date.asc`, { headers });
+// konvertere til json - gemmes i all
+const all = await response.json();
+// typer der må vises
+const allowed = ["rav", "bønnen", "bibliotek"];
+// tjekker at data er et array - reduce: gennemgår alle elementer og opbygger et objekt
+const latestByType = Object.values(
+  (Array.isArray(all) ? all : []).reduce((acc, item) => {
+    // gemmer typen
+    const type = item?.type2;
+    // findes type i allowed
+    if (!allowed.includes(type)) return acc;
+    // gemmer kun den første af typen
+    if (!acc[type]) acc[type] = item;
+    return acc;
+  }, {}),
+);
+// gemmer resultatet i data
+const data = latestByType;
 ---
 
 <PageLayout heading="Index" video={true} videoWebm={videobroendenWebm} heroImgTekst="Kulturhuset Brønden" navColor="light" ctaVariant="light" headerVariant="light">
   <div class="page-content">
     <section class="section-1">
-      <h1>Det sker i Kulturhuset Brønden</h1>
+      <h1 class="reveal">Det sker i Kulturhuset Brønden</h1>
 
-      <IndexCardContainer kalender={data} />
+      <IndexCardContainer class="reveal" kalender={data} />
 
       <a class="til-kalender" href="/kalender">Se alle arrangementer &rarr; </a>
     </section>
 
-    <section class="section-2">
+    <section class="section-2 reveal">
       <BigCard
         img={import("../assets/forside/forsideRav.svg")}
         imgTekst="billed af optrædne i kulturhuset brønden. "
@@ -55,7 +73,7 @@ const data = await response.json();
         </div>
       </article>
 
-      <div class="yellow">
+      <div class="yellow reveal">
         <BigCard
           class="big-card-bibliotek"
           img={import("../assets/forside/fpo.png")}
@@ -67,9 +85,6 @@ const data = await response.json();
           order="1"
           variant="button"
         />
-      </div>
-      <div class="logo-container">
-        <Logo variant="lightblue" />
       </div>
     </section>
   </div>
@@ -125,17 +140,7 @@ const data = await response.json();
     background-color: var(--card-color-yellow);
     padding: 2rem;
   }
-  .logo-container {
-    max-width: 100px;
-    min-width: 100px;
-    position: relative;
-    transform: rotate(120deg);
-    bottom: 65px;
-    left: -20px;
-    place-self: left;
-    grid-area: 1/1;
-    z-index: -1;
-  }
+
   /* desktop */
   @media (min-width: 900px) {
     .til-kalender {
@@ -153,11 +158,7 @@ const data = await response.json();
       margin: 0 auto;
       row-gap: 1rem;
     }
-    .logo-container {
-      max-width: 200px;
-      min-width: 200px;
-      bottom: 100px;
-    }
+
     h1 {
       margin-top: 5rem;
       margin-bottom: 2rem;
@@ -183,4 +184,39 @@ const data = await response.json();
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     }
   }
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+    will-change: transform, opacity;
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
 </style>
+<!-- is:line - sender direkte til browseren - er med fordi der er kodet i astro -->
+<script is:inline>
+  // en observatør - holder øje med hvilke elementer brugeren kan se
+  const observer = new IntersectionObserver(
+    // nåt noget kommer ind kører entries
+    (entries) => {
+      // gennemgår hvert element i entries
+      entries.forEach((entry) => {
+        // ser om den er synlig - true eller false - entry.target er elementet der observeres - tilføjer active
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    },
+    {
+      // reagerer når 15% af elementet er synligt
+      threshold: 0.15,
+    },
+  );
+  // finder elementer med class reveal
+  const elements = document.querySelectorAll(".reveal");
+
+  elements.forEach((el) => observer.observe(el));
+</script>

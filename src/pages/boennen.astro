@@ -16,7 +16,7 @@ import boennenHero from "../assets/boennen/boennenHero.svg";
 
 <PageLayout heading="Bønnen" theme="theme-boennen" heroImg={boennenHero} heroImgTekst="Brønden & Bønnen" navColor="light" ctaVariant="light" logoVariant="red" headerVariant="light" burgerVariant="red" footerLogo="red">
   <div class="page-content">
-    <section class="section-1">
+    <section class="section-1 reveal">
       <BigCard
         img={boennen1}
         imgTekst="B&B café"
@@ -27,7 +27,7 @@ import boennenHero from "../assets/boennen/boennenHero.svg";
     </section>
 
     <!-- speciel sektion -->
-    <article class="menu">
+    <article class="menu reveal">
       <section class="menu-container">
         <div class="logo-container">
           <Logo variant="red" />
@@ -51,7 +51,7 @@ import boennenHero from "../assets/boennen/boennenHero.svg";
       </section>
     </article>
     <!-- speciel sektion slut -->
-    <section class="section-3">
+    <section class="section-3 reveal">
       <Image src={boennen5} alt="Fællesspisning" class="img" />
     </section>
     <section class="section-4">
@@ -67,7 +67,7 @@ import boennenHero from "../assets/boennen/boennenHero.svg";
         target="_blank"
       />
     </section>
-    <section class="section-5">
+    <section class="section-5 reveal">
       <BigCard
         variant="button"
         order="-1"
@@ -81,7 +81,7 @@ import boennenHero from "../assets/boennen/boennenHero.svg";
         target="_blank"
       />
     </section>
-    <section class="section-6">
+    <section class="section-6 reveal">
       <BigCard
         variant="button-pink"
         img={boennen7}
@@ -95,150 +95,184 @@ import boennenHero from "../assets/boennen/boennenHero.svg";
       />
     </section>
   </div>
+</PageLayout>
+<style>
+  .page-content > :not(.section-1, .section-3, .section-6) {
+    padding: 0 2rem;
+  }
 
-  <style>
+  .img {
+    margin-top: 2rem;
+  }
+
+  .section-1,
+  .section-4 {
+    padding-top: 3rem;
+  }
+
+  /* layout af ugens menu */
+  .menu {
+    margin: 0 2rem;
+    place-items: center;
+  }
+
+  .menu-content {
+    background-color: var(--card-color-pink);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    width: 100%;
+    max-width: 700px;
+    display: grid;
+    gap: 0.5rem;
+    grid-area: 1/1;
+  }
+
+  .p-bold {
+    font-weight: var(--font-weight-medium);
+    margin-top: 2ch;
+  }
+
+  .p-small {
+    font-size: var(--p-small-size);
+  }
+
+  .menu-title {
+    text-align: center;
+  }
+
+  .logo-container {
+    max-width: 200px;
+    min-width: 200px;
+    position: relative;
+    transform: rotate(126deg);
+    bottom: -180px;
+    left: -20px;
+    place-self: left;
+    grid-area: 1/1;
+    z-index: -1;
+  }
+
+  .menu-container {
+    display: grid;
+  }
+
+  .menu-img :global(section) {
+    top: -50px;
+    right: -70px;
+    max-width: 24ch;
+  }
+  .menu-img {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 800px) {
     .page-content > :not(.section-1, .section-3, .section-6) {
-      padding: 0 2rem;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      max-width: 1200px;
+      margin: 0 auto;
+      row-gap: 1rem;
     }
-
     .img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
       margin-top: 2rem;
     }
-
-    .section-1,
-    .section-4 {
-      padding-top: 3rem;
-    }
-
-    /* layout af ugens menu */
     .menu {
-      margin: 0 2rem;
+      display: flex;
+      justify-content: center;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      margin: 1rem 3rem;
       place-items: center;
     }
-
-    .menu-content {
-      background-color: var(--card-color-pink);
-      padding: clamp(1.5rem, 4vw, 3rem);
-      width: 100%;
-      max-width: 700px;
-      display: grid;
-      gap: 0.5rem;
-      grid-area: 1/1;
-    }
-
-    .p-bold {
-      font-weight: var(--font-weight-medium);
-      margin-top: 2ch;
-    }
-
-    .p-small {
-      font-size: var(--p-small-size);
-    }
-
-    .menu-title {
-      text-align: center;
-    }
-
     .logo-container {
-      max-width: 200px;
-      min-width: 200px;
-      position: relative;
-      transform: rotate(126deg);
-      bottom: -180px;
-      left: -20px;
-      place-self: left;
-      grid-area: 1/1;
-      z-index: -1;
+      max-width: 300px;
+      min-width: 300px;
     }
-
-    .menu-container {
+    .menu {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 5rem;
     }
-
     .menu-img :global(section) {
-      top: -50px;
-      right: -70px;
-      max-width: 24ch;
+      top: -100px;
+      right: -200px;
+      max-width: 35ch;
     }
-    .menu-img {
-      margin-top: 2rem;
+  }
+
+  @media (max-width: 800px) {
+    .menu {
+      gap: 12rem;
+    }
+  }
+  /* tablet */
+  @media (min-width: 700px) and (max-width: 899px) {
+    .menu-img :global(section) {
+      top: -70px;
+      right: -140px;
+      max-width: 20ch;
+    }
+    .section-1 :global(.big-card),
+    .section-4 :global(.big-card),
+    .section-5 :global(.big-card),
+    .section-6 :global(.big-card) {
+      justify-items: center;
+      padding: 1rem 1rem;
+    }
+    .section-1 :global(.content),
+    .section-4 :global(.content),
+    .section-5 :global(.content),
+    .section-6 :global(.content) {
+      align-items: flex-start;
     }
 
-    @media (min-width: 800px) {
-      .page-content > :not(.section-1, .section-3, .section-6) {
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        max-width: 1200px;
-        margin: 0 auto;
-        row-gap: 1rem;
-      }
-      .img {
-        object-fit: cover;
-        width: 100%;
-        height: 100%;
-        margin-top: 2rem;
-      }
-      .menu {
-        display: flex;
-        justify-content: center;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-        margin: 1rem 3rem;
-        place-items: center;
-      }
-      .logo-container {
-        max-width: 300px;
-        min-width: 300px;
-      }
-      .menu {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 5rem;
-      }
-      .menu-img :global(section) {
-        top: -100px;
-        right: -200px;
-        max-width: 35ch;
-      }
+    .section-1 :global(.content h2),
+    .section-4 :global(.content h2),
+    .section-5 :global(.content h2),
+    .section-6 :global(.content h2),
+    .section-1 :global(.cta),
+    .section-4 :global(.cta),
+    .section-5 :global(.cta),
+    .section-6 :global(.cta) {
+      align-self: center;
     }
+  }
 
-    @media (max-width: 800px) {
-      .menu {
-        gap: 12rem;
-      }
-    }
-    /* tablet */
-    @media (min-width: 700px) and (max-width: 899px) {
-      .menu-img :global(section) {
-        top: -70px;
-        right: -140px;
-        max-width: 20ch;
-      }
-      .section-1 :global(.big-card),
-      .section-4 :global(.big-card),
-      .section-5 :global(.big-card),
-      .section-6 :global(.big-card) {
-        justify-items: center;
-        padding: 1rem 1rem;
-      }
-      .section-1 :global(.content),
-      .section-4 :global(.content),
-      .section-5 :global(.content),
-      .section-6 :global(.content) {
-        align-items: flex-start;
-      }
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+    will-change: transform, opacity;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+<!-- is:line - sender direkte til browseren - er med fordi der er kodet i astro -->
+<script is:inline>
+  // en observatør - holder øje med hvilke elementer brugeren kan se
+  const observer = new IntersectionObserver(
+    // nåt noget kommer ind kører entries
+    (entries) => {
+      // gennemgår hvert element i entries
+      entries.forEach((entry) => {
+        // ser om den er synlig - true eller false - entry.target er elementet der observeres - tilføjer active
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    },
+    {
+      // reagerer når 15% af elementet er synligt
+      threshold: 0.15,
+    },
+  );
+  // finder elementer med class reveal
+  const elements = document.querySelectorAll(".reveal");
 
-      .section-1 :global(.content h2),
-      .section-4 :global(.content h2),
-      .section-5 :global(.content h2),
-      .section-6 :global(.content h2),
-      .section-1 :global(.cta),
-      .section-4 :global(.cta),
-      .section-5 :global(.cta),
-      .section-6 :global(.cta) {
-        align-self: center;
-      }
-    }
-  </style>
-</PageLayout>
+  elements.forEach((el) => observer.observe(el));
+</script>

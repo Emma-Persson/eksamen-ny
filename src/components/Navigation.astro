@@ -11,7 +11,7 @@ const { class: className, variant = "dark", ctaVariant, burgerVariant } = Astro.
     <li><a href="/bibliotek">Bibliotek</a></li>
     <li><a href="/praktisk">Praktisk</a></li>
     <li><a href="/om">Om os</a></li>
-    <label>
+    <label class="theme-toggle">
       <input id="theme-toggle" role="switch" type="checkbox" />
     </label>
     <li class="cta-desktop"><CtaDefault href="/kalender" tekst="Kalender" variant={ctaVariant} /></li>
@@ -241,6 +241,15 @@ const { class: className, variant = "dark", ctaVariant, burgerVariant } = Astro.
 
     nav.active .menu li:last-child {
       background-color: var(--cta-color-light);
+    }
+  }
+  @media (max-width: 900px) {
+    nav.active .theme-toggle {
+      display: block;
+      margin: 1.5rem 20px;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      width: fit-content;
     }
   }
 </style>

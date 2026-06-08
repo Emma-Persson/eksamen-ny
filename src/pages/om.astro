@@ -11,7 +11,7 @@ import SmallCard from "../components/SmallCard.astro";
 
 <PageLayout heading="Om os" theme="theme-om">
   <div class="page-content">
-    <section class="om">
+    <section class="om reveal">
       <BigCard
         img={om1}
         imgTekst="Brønden"
@@ -28,7 +28,7 @@ import SmallCard from "../components/SmallCard.astro";
         </a>
       </p>
     </section>
-    <section class="historie">
+    <section class="historie reveal">
       <h2>Brøndens historie</h2>
       <p>I 2009 blev Kulturhuset Brøndens lysvinger tændt for første gang, og et nyt og moderne kulturhus fandt sin plads i hjertet af Brøndby Strand.</p>
 
@@ -50,7 +50,7 @@ import SmallCard from "../components/SmallCard.astro";
       </ul> -->
     </section>
 
-    <section class="personale">
+    <section class="personale reveal">
       <h2>Personale</h2>
       <article>
         <p class="bold">Kontakt</p>
@@ -305,4 +305,39 @@ import SmallCard from "../components/SmallCard.astro";
       grid-row: 1/3;
     }
   }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+    will-change: transform, opacity;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
 </style>
+<!-- is:line - sender direkte til browseren - er med fordi der er kodet i astro -->
+<script is:inline>
+  // en observatør - holder øje med hvilke elementer brugeren kan se
+  const observer = new IntersectionObserver(
+    // nåt noget kommer ind kører entries
+    (entries) => {
+      // gennemgår hvert element i entries
+      entries.forEach((entry) => {
+        // ser om den er synlig - true eller false - entry.target er elementet der observeres - tilføjer active
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    },
+    {
+      // reagerer når 15% af elementet er synligt
+      threshold: 0.15,
+    },
+  );
+  // finder elementer med class reveal
+  const elements = document.querySelectorAll(".reveal");
+
+  elements.forEach((el) => observer.observe(el));
+</script>

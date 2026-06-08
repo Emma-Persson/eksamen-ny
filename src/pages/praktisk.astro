@@ -12,7 +12,7 @@ import Logo from "../components/Logo.astro";
 
 <PageLayout heading="Praktisk" theme="theme-praktisk">
   <div class="page-content">
-    <section class="husregler">
+    <section class="husregler reveal">
       <h2>Husregler</h2>
       <p>Brøndby Kulturhuse og Biblioteker er for alle. Følg vores husregler og hjælp os med at gøre Kulturhuset Brønden til et rart steder at være. Følg altid personalets anvisninger.</p>
       <p>Ved overtrædelse af husreglerne kan personalet bortvise brugere, udstede karantæne eller tilkalde politiet. For børn og unge under 18 år gælder, at hvis ikke husreglerne respekteres, vil forældre og SSP/Ungeenheden blive kontaktet.</p>
@@ -46,7 +46,7 @@ import Logo from "../components/Logo.astro";
         </ul>
       </div>
     </section>
-    <section class="lukkedage">
+    <section class="lukkedage reveal">
       <div>
         <Image src={praktisk2} alt="figur" />
       </div>
@@ -66,7 +66,7 @@ import Logo from "../components/Logo.astro";
         <p>Mellem jul og nytår: Ubemandet åbningstid kl. 10-17. Bemandet  åbningstid kl. 10-14.</p>
       </div>
     </section>
-    <section class="parkering grid_1-1">
+    <section class="parkering grid_1-1 reveal">
       <h2>Adgangsforhold og parkering</h2>
       <div class="parkering-content">
         <p>Bibliotek i Kulturhuset Brønden kan tilgås via kørestol, og der er handicaptoiletter i begge huse. Kulturhuset Brønden er fordelt på tre etager, og der er elevator.</p>
@@ -263,4 +263,39 @@ import Logo from "../components/Logo.astro";
       justify-items: center;
     }
   }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+    will-change: transform, opacity;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
 </style>
+<!-- is:line - sender direkte til browseren - er med fordi der er kodet i astro -->
+<script is:inline>
+  // en observatør - holder øje med hvilke elementer brugeren kan se
+  const observer = new IntersectionObserver(
+    // nåt noget kommer ind kører entries
+    (entries) => {
+      // gennemgår hvert element i entries
+      entries.forEach((entry) => {
+        // ser om den er synlig - true eller false - entry.target er elementet der observeres - tilføjer active
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    },
+    {
+      // reagerer når 15% af elementet er synligt
+      threshold: 0.15,
+    },
+  );
+  // finder elementer med class reveal
+  const elements = document.querySelectorAll(".reveal");
+
+  elements.forEach((el) => observer.observe(el));
+</script>

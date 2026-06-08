@@ -37,7 +37,7 @@ const koncert = data[0];
 <PageLayout heading="RAV" theme="theme-rav" video={true} videoWebm={videoravWebm} heroImgTekst="RAV" navColor="light" ctaVariant="light" logoVariant="green" headerVariant="light" burgerVariant="green" footerLogo="green">
   <!-- kommende koncert -->
   <div class="page-content">
-    <section class="sektion-1">
+    <section class="section-1 reveal">
       <div class="grid_1-1">
         <h2>Kommende koncert</h2>
         <img src={koncert.img} alt={koncert.name} />
@@ -50,7 +50,7 @@ const koncert = data[0];
     </section>
 
     <!-- frivilig -->
-    <section class="grå-sektion">
+    <section class="grå-sektion reveal">
       <BigCard
         img={import("../assets/rav/rav1.svg")}
         imgTekst="RAV koncert"
@@ -71,7 +71,7 @@ const koncert = data[0];
       </div>
     </section>
     <!-- om rav -->
-    <section class="big-card-2">
+    <section class="big-card-2 reveal">
       <BigCard
         img={import("../assets/rav/rav2.svg")}
         imgTekst="RAV koncert"
@@ -89,7 +89,7 @@ Hos os kan man komme, som man er, så længe du passer på og respekterer dine m
     </section>
 
     <!-- billedgalleri -->
-    <section class="galleri-bg">
+    <section class="galleri-bg reveal">
       <h2>Hvilken stemning er der på Rav?</h2>
       <p>
         Til vores koncerter er der mørkt. God lyd. Man kan mærke beatet i kroppen. Der er stemningsfuldt lysdesign og røg fra røgmaskinen. Kolde drinks, energidrikke og dåseøl, leveret af et sødt personale. Der er det essentielle som skal til for at
@@ -105,11 +105,11 @@ Hos os kan man komme, som man er, så længe du passer på og respekterer dine m
 </PageLayout>
 
 <style>
-  .page-content > :not(.grå-sektion, .galleri-bg, .sektion-1) {
+  .page-content > :not(.grå-sektion, .galleri-bg, .section-1) {
     padding: 0 2rem;
   }
   /* bigcard 1 og 2  */
-  .sektion-1 {
+  .section-1 {
     position: relative;
     z-index: 1;
   }
@@ -122,16 +122,16 @@ Hos os kan man komme, som man er, så længe du passer på og respekterer dine m
     z-index: -1;
   }
 
-  .sektion-1 h2 {
+  .section-1 h2 {
     color: var(--text-color-dark);
     padding: 2rem 2rem 1rem 2rem;
   }
 
-  .sektion-1 p {
+  .section-1 p {
     padding: 2rem 5rem 0rem 5rem;
     max-width: 35ch;
   }
-  .sektion-1 img {
+  .section-1 img {
     height: auto;
     display: block;
     margin: 0 auto;
@@ -204,16 +204,16 @@ Hos os kan man komme, som man er, så længe du passer på og respekterer dine m
     .big-card-2 :global(p) {
       margin: 0rem;
     }
-    .sektion-1 h2 {
+    .section-1 h2 {
       grid-column: span 2;
       padding: 0;
     }
-    .sektion-1 p {
+    .section-1 p {
       margin-top: 4rem;
       padding: 0 0 0 2rem;
       max-width: 60ch;
     }
-    .sektion-1 img {
+    .section-1 img {
       width: 100%;
     }
     .big-card-2 > :first-child :global(.content) {
@@ -346,12 +346,12 @@ Hos os kan man komme, som man er, så længe du passer på og respekterer dine m
       z-index: -1;
       max-width: 500px;
     }
-    .sektion-1 h2 {
+    .section-1 h2 {
       grid-column: span 2;
       padding: 0;
       justify-self: center;
     }
-    .sektion-1 p {
+    .section-1 p {
       margin-top: 2rem;
       padding: 0 2rem 0 2rem;
       max-width: 40ch;
@@ -419,4 +419,39 @@ Hos os kan man komme, som man er, så længe du passer på og respekterer dine m
       grid-row: 6 / span 4;
     }
   }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+    will-change: transform, opacity;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
 </style>
+<!-- is:line - sender direkte til browseren - er med fordi der er kodet i astro -->
+<script is:inline>
+  // en observatør - holder øje med hvilke elementer brugeren kan se
+  const observer = new IntersectionObserver(
+    // nåt noget kommer ind kører entries
+    (entries) => {
+      // gennemgår hvert element i entries
+      entries.forEach((entry) => {
+        // ser om den er synlig - true eller false - entry.target er elementet der observeres - tilføjer active
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    },
+    {
+      // reagerer når 15% af elementet er synligt
+      threshold: 0.15,
+    },
+  );
+  // finder elementer med class reveal
+  const elements = document.querySelectorAll(".reveal");
+
+  elements.forEach((el) => observer.observe(el));
+</script>
