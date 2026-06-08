@@ -3,12 +3,12 @@ import "../styles/custom.css";
 import "../styles/general.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-const { heading, heroImg, heroImgTekst, video, navColor, ctaVariant, logoVariant, headerVariant, burgerVariant, footerLogo, videoWebm } = Astro.props;
+const { theme = "", heading, heroImg, heroImgTekst, video, navColor, ctaVariant, logoVariant, headerVariant, burgerVariant, footerLogo, videoWebm } = Astro.props;
 
 //@ts-nocheck
 ---
 
-<html lang="da">
+<html lang="da" class={theme}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -19,13 +19,14 @@ const { heading, heroImg, heroImgTekst, video, navColor, ctaVariant, logoVariant
     <meta name="description" content="Kulturhuset Brønden" />
     <title>{heading}</title>
   </head>
+
+  <body>
+    <Header img={heroImg} imgTekst={heroImgTekst} video={video} videoWebm={videoWebm} navColor={navColor} ctaVariant={ctaVariant} logoVariant={logoVariant} variant={headerVariant} burgerVariant={burgerVariant} />
+    <main>
+      <slot />
+    </main>
+    <Footer footerLogo={footerLogo} />
+  </body>
 </html>
-<body>
-  <Header img={heroImg} imgTekst={heroImgTekst} video={video} videoWebm={videoWebm} navColor={navColor} ctaVariant={ctaVariant} logoVariant={logoVariant} variant={headerVariant} burgerVariant={burgerVariant} />
-  <main>
-    <slot />
-  </main>
-  <Footer footerLogo={footerLogo} />
-</body>
 
 <style></style>

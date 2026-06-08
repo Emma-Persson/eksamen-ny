@@ -8,23 +8,26 @@
 :root {
   /* colors */
   --bg-color: rgb(255, 253, 250);
-  --footer-color: rgb(0, 36, 55);
+  --footer-color: rgb(22, 85, 90);
 
   --text-color-dark: rgb(0, 36, 55);
   --text-color-light: rgb(255, 253, 250);
 
-  --cta-color-dark: rgb(0, 36, 55);
+  --cta-color-dark: rgb(22, 85, 90);
   --cta-color-light: rgb(255, 253, 250);
   --cta-color-brown: rgb(211, 129, 115);
   --cta-color-pink: rgb(245, 229, 231);
   --cta-color-grey: rgb(110, 110, 110);
   --cta-color-yellow: rgb(255, 252, 218);
 
-  --card-color-blue: rgb(0, 36, 55);
+  --card-color-blue: rgb(22, 85, 90);
   --card-color-grey: rgb(110, 110, 110);
   --card-color-pink: rgb(245, 229, 231);
   --card-color-brown: rgb(211, 129, 115);
   --card-color-yellow: rgb(255, 252, 218);
+
+  --toggle-dark: var(--darkblue);
+  --toggle-border: 1px solid rgb(255, 253, 250);
 
   /* textsizes */
   --h1-size: clamp(34px, 5vw, 60px);
@@ -54,7 +57,7 @@
   --shadow-medium: -5px 3px 4px 0 rgb(0, 0, 0, 0.25);
 
   /* colors */
-  --darkblue: rgb(0, 36, 55);
+  --darkblue: rgb(22, 85, 90);
   --green: rgb(53, 225, 55);
   --red: rgb(190, 70, 88);
   --lightblue: rgb(166, 205, 244);
@@ -62,4 +65,178 @@
   --grey: rgb(110, 110, 110);
   --pink: rgb(245, 229, 231);
   --brown: rgb(211, 129, 115);
+}
+/* dark mode */
+
+html.dark {
+  --bg-color: rgb(22, 85, 90);
+  --text-color-dark: rgb(255, 253, 250);
+  --text-color-light: rgb(22, 85, 90);
+  --card-color-blue: rgb(166, 205, 244);
+  --card-color-grey: rgb(55, 55, 55);
+  --card-color-brown: rgb(211, 129, 115);
+  --card-color-yellow: rgb(0, 36, 55);
+  --card-color-pink: var(--red);
+  --cta-color-dark: rgb(255, 253, 250);
+  --cta-color-light: rgb(22, 85, 90);
+  --footer-color: rgb(166, 205, 244);
+  --grey: rgb(110, 110, 110);
+  --grey-dark: rgb(55, 55, 55);
+  --toggle-border: 1px solid rgb(255, 253, 250);
+  --toggle-light: var(--lightblue);
+}
+html.dark .nav p,
+html.dark .nav li,
+html.dark .nav .cta {
+  --text-color-light: rgb(255, 253, 250);
+  --cta-color-light: rgb(255, 253, 250);
+  --text-color-dark: rgb(22, 85, 90);
+}
+html.dark .nav {
+  --cta-color-dark: rgb(22, 85, 90);
+}
+
+/* dark mode rav */
+html.dark.theme-rav {
+  --bg-color: #3e3c3d;
+  --text-color-light: black;
+  --card-color-grey: var(--green);
+  --text-color-dark: rgb(255, 253, 250);
+  --footer-color: #3e3c3d;
+  --toggle-light: var(--green);
+  --cta-color-light: black;
+}
+html.dark.theme-rav footer p,
+html.dark.theme-rav footer h4,
+html.dark.theme-rav footer a {
+  color: rgb(255, 253, 250);
+}
+html.theme-rav {
+  --toggle-dark: #3e3c3d;
+  --toggle-border: 1px solid rgb(255, 253, 250);
+}
+
+html.dark.theme-rav .galleri {
+  filter: grayscale(100%) contrast(1.1);
+}
+/* dark mode boennen */
+html.dark.theme-boennen {
+  --bg-color: #2b211d;
+  --text-color-dark: rgb(255, 253, 250);
+  --text-color-light: #2b211d;
+  --footer-color: rgb(40, 35, 32);
+  --cta-color-dark: rgb(255, 253, 250);
+  --cta-color-light: #2b211d;
+  --toggle-light: var(--brown);
+  --card-color-pink: rgb(180, 60, 80);
+  --toggle-border: 1px solid rgb(255, 253, 250);
+}
+html.theme-boennen {
+  --toggle-dark: var(--red);
+  --toggle-border: 1px solid rgb(255, 253, 250);
+}
+html.dark.theme-boennen .nav p {
+  color: rgb(255, 253, 250);
+}
+html.dark.theme-boennen .hero {
+  filter: brightness(1.08) contrast(0.92) saturate(1.15) sepia(0.18);
+}
+html.dark.theme-boennen footer p,
+html.dark.theme-boennen footer h4,
+html.dark.theme-boennen footer a {
+  color: rgb(255, 253, 250);
+}
+/* dark mode praktisk */
+html.dark.theme-praktisk {
+  --bg-color: var(--darkblue);
+  --text-color-light: var(--darkblue);
+  --text-color-dark: rgb(255, 253, 250);
+  --footer-color: rgb(166, 205, 244);
+  --toggle-light: var(--lightblue);
+  --cta-color-light: var(--darkblue);
+  --cta-coloe-dark: rgb(255, 253, 250);
+  --card-color-yellow: rgb(255, 252, 218);
+  --toggle-border: 1px solid rgb(255, 253, 250);
+}
+html.theme-praktisk {
+  --toggle-dark: rgb(22, 85, 90);
+  --toggle-border: 1px solid rgb(0, 36, 55);
+}
+html.dark.theme-praktisk .lukkedage,
+html.dark.theme-praktisk .parkering-img {
+  --text-color-dark: var(--darkblue);
+}
+html.dark.theme-praktisk .logo--darkblue {
+  fill: var(--lightblue);
+}
+
+html.dark.theme-praktisk .nav p,
+html.dark.theme-praktisk .nav li,
+html.dark.theme-praktisk .nav .cta {
+  --text-color-light: var(--darkblue);
+  --cta-color-light: var(--darkblue);
+  --cta-color-dark: rgb(255, 253, 250);
+  --text-color-dark: rgb(255, 253, 250);
+}
+html.dark .nav {
+  --cta-color-dark: rgb(22, 85, 90);
+}
+/* dark mode om */
+html.theme-om {
+  --toggle-dark: rgb(22, 85, 90);
+  --toggle-border: 1px solid rgb(0, 36, 55);
+}
+html.dark.theme-om {
+  --bg-color: var(--darkblue);
+  --text-color-light: var(--darkblue);
+  --text-color-dark: rgb(255, 253, 250);
+  --footer-color: rgb(166, 205, 244);
+  --toggle-light: var(--lightblue);
+  --cta-color-light: rgb(255, 253, 250);
+  --card-color-yellow: rgb(255, 252, 218);
+  --toggle-border: 1px solid rgb(255, 253, 250);
+}
+html.dark.theme-om .nav p,
+html.dark.theme-om .nav li,
+html.dark.theme-om .nav .cta {
+  --text-color-light: var(--darkblue);
+  --cta-color-light: rgb(255, 253, 250);
+  --text-color-dark: rgb(255, 253, 250);
+}
+html.dark.theme-om .logo--darkblue {
+  fill: var(--lightblue);
+}
+html.dark.theme-om .personale p,
+html.dark.theme-om .info-link p {
+  --text-color-dark: rgb(255, 253, 250);
+}
+
+html.dark.theme-om .personale-card p {
+  --text-color-dark: var(--darkblue);
+}
+
+/* dark mode kaldender + slug */
+html.dark.theme-kalender {
+  --bg-color: var(--darkblue);
+  --text-color-light: rgb(0, 36, 55);
+  --text-color-dark: rgb(255, 253, 250);
+  --footer-color: var(--lightblue);
+  --card-color-grey: var(--green);
+  --cta-color-light: var(--darkblue);
+  --toggle-border: 1px solid rgb(255, 253, 250);
+  --pink: var(--red);
+  --yellow: rgb(0, 36, 55);
+}
+html.theme-kalender {
+  --toggle-border: 1px solid rgb(0, 36, 55);
+}
+html.dark.theme-kalender .nav p,
+html.dark.theme-kalender .nav li,
+html.dark.theme-kalender .nav .cta {
+  --text-color-light: rgb(0, 36, 55);
+  --cta-color-light: rgb(255, 253, 250);
+  --text-color-dark: rgb(255, 253, 250);
+}
+html.dark.theme-kalender .logo--darkblue {
+  fill: var(--lightblue);
 }

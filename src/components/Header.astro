@@ -17,6 +17,9 @@ const { class: className, variant, img, imgTekst, videoWebm, video, navColor, ct
         <Image src={img} alt={imgTekst} />
       ) : null
     }
+    <div class="scroll-indicator" id="scrollDown">
+      <div class="arrow"></div>
+    </div>
   </section>
   <section class="nav">
     <div class="logo-header">
@@ -98,4 +101,44 @@ const { class: className, variant, img, imgTekst, videoWebm, video, navColor, ct
     .hero-video {
     }
   }
+
+  .hero {
+    position: relative;
+  }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    animation: bounce 2s infinite;
+    z-index: 10;
+  }
+  .arrow {
+    width: 18px;
+    height: 18px;
+    border-right: 2px solid rgb(255, 253, 250);
+    border-bottom: 2px solid rgb(255, 253, 250);
+    transform: rotate(45deg);
+    opacity: 0.8;
+  }
+  @keyframes bounce {
+    0%,
+    100% {
+      transform: translateX(-50%) translateY(0);
+    }
+    50% {
+      transform: translateX(-50%) translateY(8px);
+    }
+  }
 </style>
+<script is:inline>
+  const btn = document.getElementById("scrollDown");
+
+  btn?.addEventListener("click", () => {
+    document.querySelector(".section-1")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+</script>

@@ -11,6 +11,9 @@ const { class: className, variant = "dark", ctaVariant, burgerVariant } = Astro.
     <li><a href="/bibliotek">Bibliotek</a></li>
     <li><a href="/praktisk">Praktisk</a></li>
     <li><a href="/om">Om os</a></li>
+    <label class="theme-toggle">
+      <input id="theme-toggle" role="switch" type="checkbox" />
+    </label>
     <li class="cta-desktop"><CtaDefault href="/kalender" tekst="Kalender" variant={ctaVariant} /></li>
     <li class="cta-burger"><a href="/kalender">Kalender</a></li>
   </ul>
@@ -70,6 +73,55 @@ const { class: className, variant = "dark", ctaVariant, burgerVariant } = Astro.
     &:hover {
       text-shadow: 0 6px 6px rgba(0, 0, 0, 0.38);
     }
+  }
+
+  /* dark mode */
+
+  html {
+    color-scheme: light;
+
+    &.dark {
+      color-scheme: dark;
+    }
+  }
+
+  .theme-toggle {
+    display: flex;
+    margin: 0.5em;
+  }
+
+  [role="switch"] {
+    --h: 2rem;
+    --w: 3rem;
+    appearance: none;
+    height: var(--h);
+    width: var(--w);
+    cursor: pointer;
+    border: var(--toggle-border);
+    border-radius: var(--border-radius);
+  }
+
+  [role="switch"]::before {
+    content: "";
+    display: block;
+    padding: 3px;
+    height: 100%;
+    aspect-ratio: 1/1;
+    background: var(--toggle-dark);
+    background-clip: content-box;
+    border-radius: inherit;
+    transition: 0.3s;
+  }
+
+  [role="switch"]:checked::before {
+    background-color: var(--toggle-light);
+    translate: calc(var(--w) - var(--h));
+  }
+
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
   }
 
   /* desktop */
@@ -191,9 +243,19 @@ const { class: className, variant = "dark", ctaVariant, burgerVariant } = Astro.
       background-color: var(--cta-color-light);
     }
   }
+  @media (max-width: 900px) {
+    nav.active .theme-toggle {
+      display: block;
+      margin: 1.5rem 20px;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      width: fit-content;
+    }
+  }
 </style>
 
 <script>
+  // burger
   document.addEventListener("DOMContentLoaded", () => {
     const burger = document.querySelector(".burger");
     const nav = document.querySelector("nav");
@@ -205,4 +267,36 @@ const { class: className, variant = "dark", ctaVariant, burgerVariant } = Astro.
       });
     }
   });
+  // dark mode
+  // finder og gemmer hmtl som variable
+  const html = document.querySelector("html");
+  // finder dark mode knap
+  const toggleSwitch = document.querySelector("#theme-toggle");
+
+  // funktionen der kører når brugeren klikker
+  function toggleSwitchFn(event) {
+    // finder om dark mode er aktiveret
+    const isDark = event.target.checked === true;
+    // aktiverer eller deaktiverer dark mode
+    html.classList.toggle("dark", isDark);
+    // gemmer brugerens valg
+    localStorage.setItem("isDarkMode", isDark); // "true" / "false"
+  }
+
+  // funktionen der henter og anvender gemte indstillinger
+  function getSavedTheme() {
+    // henter værdi fra localStorage
+    const isDark = localStorage.getItem("isDarkMode") === "true";
+    // genskaber dark mode
+    html.classList.toggle("dark", isDark);
+    // opdaterer dark mode knappen
+    if (toggleSwitch) {
+      toggleSwitch.checked = isDark;
+    }
+  }
+  // kører funktionen
+  getSavedTheme();
+
+  // lytter efter klik på dark mode knappen
+  toggleSwitch?.addEventListener("change", toggleSwitchFn);
 </script>

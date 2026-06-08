@@ -30,7 +30,7 @@ const booktokData = await booktokResponse.json();
 
 <PageLayout heading="Bibliotek" heroImg={bibliotekHero} heroImgTekst="Biblioteket i Brønden" navColor="light" ctaVariant="light" logoVariant="yellow" headerVariant="light" burgerVariant="yellow">
   <article>
-    <section class="BigCard-1">
+    <section class="section-1 reveal">
       <BigCard
         img={bibliotek1}
         imgTekst="Biblioteket bøger"
@@ -42,7 +42,7 @@ const booktokData = await booktokResponse.json();
         variant="button"
       />
     </section>
-    <section class="BigCard-2">
+    <section class="BigCard-2 reveal">
       <BigCard
         order="-1"
         img={bibliotek2}
@@ -65,7 +65,7 @@ Lørdag: 10-14"
         <SmallCard tekst="Se vores udvalg af bøger, og reservér dem allerede nu på Brøndby Bibliotekerne." ctaTekst="Find bøger" variant="yellow" herf="https://www.brondby-bibliotekerne.dk/inspiration" />
       </div>
     </section>
-    <section class="BigCard-3">
+    <section class="BigCard-3 reveal">
       <h2>Trender på Booktok</h2>
       <div class="BooktokWrapper">
         <Image src={bibliotek3} alt="Biblioteket booktok" />
@@ -82,7 +82,7 @@ Lørdag: 10-14"
       </div>
     </section>
 
-    <section class="BigCard-4">
+    <section class="BigCard-4 reveal">
       <BigCard
         img={bibliotek4}
         imgTekst="brætspil"
@@ -93,7 +93,7 @@ Lørdag: 10-14"
         variant="button"
       />
     </section>
-    <section class="BigCard-5">
+    <section class="BigCard-5 reveal">
       <BigCard
         order="-1"
         img={bibliotek5}
@@ -122,7 +122,7 @@ Lørdag: 10-14"
   .BigCard-2 {
     position: relative;
   }
-  .BigCard-1,
+  .section-1,
   .BigCard-4 {
     margin-top: 3rem;
   }
@@ -239,7 +239,7 @@ Lørdag: 10-14"
     .BigCard-5 {
       margin-left: 6rem;
     }
-    article :not(.BigCard-1, .BigCard-5) {
+    article :not(.section-1, .BigCard-5) {
       display: grid;
       grid-template-rows: auto 1fr auto;
       max-width: 1200px;
@@ -255,4 +255,38 @@ Lørdag: 10-14"
       left: 85%;
     }
   }
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+    will-change: transform, opacity;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
 </style>
+<!-- is:line - sender direkte til browseren - er med fordi der er kodet i astro -->
+<script is:inline>
+  // en observatør - holder øje med hvilke elementer brugeren kan se
+  const observer = new IntersectionObserver(
+    // nåt noget kommer ind kører entries
+    (entries) => {
+      // gennemgår hvert element i entries
+      entries.forEach((entry) => {
+        // ser om den er synlig - true eller false - entry.target er elementet der observeres - tilføjer active
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    },
+    {
+      // reagerer når 15% af elementet er synligt
+      threshold: 0.15,
+    },
+  );
+  // finder elementer med class reveal
+  const elements = document.querySelectorAll(".reveal");
+
+  elements.forEach((el) => observer.observe(el));
+</script>
