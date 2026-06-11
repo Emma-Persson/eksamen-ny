@@ -112,7 +112,7 @@ const { class: className, variant, img, imgTekst, videoWebm, video, navColor, ct
     transform: translateX(-50%);
     cursor: pointer;
     animation: bounce 2s infinite;
-    z-index: 10;
+    z-index: 9999;
   }
   .arrow {
     width: 18px;
@@ -133,9 +133,11 @@ const { class: className, variant, img, imgTekst, videoWebm, video, navColor, ct
   }
 </style>
 <script is:inline>
+  // bliver til btn = <div id="scrollDown">
   const btn = document.getElementById("scrollDown");
-
+  // ? kun hvis btn findes - lyt efter klik - arrow function - indeholder den kode der skal køre ved klik
   btn?.addEventListener("click", () => {
+    // finder section-1 - ? kun hvis section-1 findes - scrollIntoView metode til at scrolle til et element
     document.querySelector(".section-1")?.scrollIntoView({
       behavior: "smooth",
       block: "start",
